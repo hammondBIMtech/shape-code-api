@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Body
+from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 
 from calculators.tables import b1
@@ -35,6 +36,19 @@ from calculators.s77 import s77
 from calculators.s98 import s98
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "https://hammondbimtech.com",
+        "https://www.hammondbimtech.com",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.post("/calculate/s11")
 async def calculate_s11(data : dict):
